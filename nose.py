@@ -1,5 +1,32 @@
-cadena_1 = "Hola mundo"
-cadena_2 = "mundo Hola"
-
-for indice in range(len(cadena_1)):
-    print(f"{indice}: {cadena_1[indice]}")
+lista2 = [
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    66,
+    3,
+    2,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    66,
+    3,
+    2,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    66,
+    3,
+    2,
+]
+hola = {"nose": "12", "nose2": "nose2", "nose3": "nose3"}
+print(dict.fromkeys(lista2))
+print(list(hola))
