@@ -10,7 +10,7 @@ class Libro:
         return self._copias
 
     @copias.setter
-    def copias(self, valor):
+    def copias(self, valor) -> None:
         if not isinstance(valor, int):
             raise ValueError("El numero de copias debe ser un entero")
         if valor < 0:
@@ -18,7 +18,7 @@ class Libro:
         self._copias = valor
 
     @staticmethod
-    def es_titulo_valido(titulo):
+    def es_titulo_valido(titulo) -> bool:
         if not isinstance(titulo, str):
             raise ValueError("El titulo debe ser una cadena de caracteres")
         if len(titulo) == 0:

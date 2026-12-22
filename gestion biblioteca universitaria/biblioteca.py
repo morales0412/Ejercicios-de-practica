@@ -1,0 +1,38 @@
+from excepciones import LibroNodisponibleError, LimitePrestamosError
+from usuario import Usuario
+from libro import Libro
+
+
+class Biblioteca:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.usuario = []
+        self.libros = []
+
+    def agregar_usuario(self, usuario):
+        if not isinstance(usuario, Usuario):
+            raise ValueError("El usuario debe ser una instancia de la clase Usuario")
+        self.usuario.append(usuario)
+
+    def agregar_libro(self, libro):
+        if not isinstance(libro, Libro):
+            raise ValueError("El libro debe ser una instancia de la clase Libro")
+        self.libros.append(libro)
+
+    def prestar_libro(self, usuario, libro):
+        if libro not in self.libros:
+            raise ValueError("El libro no pertenece a la biblioteca")
+        if usuario not in self.usuario:
+            raise ValueError("El usuario no pertenece a la biblioteca")
+        if libro.copias <= 0:
+            raise LibroNodisponibleError(libro)
+        if len(usuario.prestamos) >= usuario.limite_prestamos():
+            raise LimitePrestamosError(usuario)
+        libro.copias -= 1
+        usuario.prestamos.append(libro)
+
+    def devolver_libro(self, usuario, libro):
+        if libro not in usuario.prestamos:
+            raise ValueError(f"El usuario no tiene prestado este libro {libro.titulo}")
+        libro.copias += 1
+        usuario.prestanos.remove(libro)

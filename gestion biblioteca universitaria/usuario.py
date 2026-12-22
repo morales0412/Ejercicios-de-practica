@@ -15,7 +15,7 @@ class Usuario(ABC):
         return self._nombre
 
     @nombre.setter
-    def nombre(self, valor):
+    def nombre(self, valor) -> None:
         if not isinstance(valor, str):
             raise ValueError("El nombre debe ser caracteres")
         if len(valor) == 0:
@@ -27,7 +27,7 @@ class Usuario(ABC):
         return self._codigo
 
     @codigo.setter
-    def codigo(self, valor):
+    def codigo(self, valor) -> None:
         if not isinstance(valor, str):
             raise ValueError("El codigo debe ser caracteres")
         if len(valor) != 8:
@@ -35,7 +35,7 @@ class Usuario(ABC):
         self._codigo = valor
 
     @classmethod
-    def obtener_total_usuarios(cls):
+    def obtener_total_usuarios(cls) -> int:
         return cls.contador
 
     @abstractmethod

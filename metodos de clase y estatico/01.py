@@ -13,3 +13,6 @@ class UserValidator:
             print("La contraseña debe tener al menos un caracter especial")
             return False
         return True
+
+
+print(UserValidator.validate_password("1234567890"))  # False
