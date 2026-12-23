@@ -35,4 +35,12 @@ class Biblioteca:
         if libro not in usuario.prestamos:
             raise ValueError(f"El usuario no tiene prestado este libro {libro.titulo}")
         libro.copias += 1
-        usuario.prestanos.remove(libro)
+        usuario.prestamos.remove(libro)
+
+    def libros_por_categoria(self):
+        libros_categoria = {}
+        for libro in self.libros:
+            libros_categoria[libro.categoria] = (
+                libros_categoria.get(libro.categoria, 0) + 1
+            )
+        return libros_categoria
