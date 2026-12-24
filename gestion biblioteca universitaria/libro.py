@@ -4,6 +4,7 @@ class Libro:
         self.autor = autor
         self.categoria = categoria
         self.copias = copias
+        self.cantidad_prestamos = 0
 
     @property
     def copias(self):

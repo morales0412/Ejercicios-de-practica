@@ -1,6 +1,7 @@
 from excepciones import LibroNodisponibleError, LimitePrestamosError
 from usuario import Usuario
 from libro import Libro
+from functools import reduce
 
 
 class Biblioteca:
@@ -30,6 +31,7 @@ class Biblioteca:
             raise LimitePrestamosError(usuario)
         libro.copias -= 1
         usuario.prestamos.append(libro)
+        libro.cantidad_prestamos += 1
 
     def devolver_libro(self, usuario, libro):
         if libro not in usuario.prestamos:
@@ -44,3 +46,15 @@ class Biblioteca:
                 libros_categoria.get(libro.categoria, 0) + 1
             )
         return libros_categoria
+
+    def libro_mas_prestado(self):
+        if not self.libros:
+            return None
+        return reduce(
+            lambda libro1, libro2: (
+                libro1
+                if libro1.cantidad_prestamos > libro2.cantidad_prestamos
+                else libro2
+            ),
+            self.libros,
+        )
